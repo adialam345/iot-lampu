@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Light Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <i class="fas fa-lightbulb"></i>
+                <span>Smart Light Control</span>
+            </div>
+            <div class="nav-status">
+                <div class="status-indicator" id="deviceStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Offline</span>
+                </div>
+                <div class="status-indicator" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Menghubungkan...</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <p class="last-updated" id="lastSeen">Terakhir update: -</p>
+                </div>
+            </header>
+
+            <div class="mode-switch-container">
+                <div class="mode-switch">
+                    <button id="autoMode" class="mode-btn active">
+                        <i class="fas fa-robot"></i>
+                        <span>Otomatis</span>
+                    </button>
+                    <button id="manualMode" class="mode-btn">
+                        <i class="fas fa-hand"></i>
+                        <span>Manual</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Light Control Card -->
+                <div class="dashboard-card light-control">
+                    <div class="card-header">
+                        <h2>Kontrol Lampu</h2>
+                        <div class="card-actions">
+                            <button class="action-btn" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="light-visual">
+                        <div class="light-bulb" id="lampStatus">
+                            <div class="bulb"></div>
+                            <div class="glow"></div>
+                            <div class="base"></div>
+                        </div>
+                        <div class="light-status">
+                            <span class="status-text" id="lampStatusText">Mati</span>
+                            <span class="status-desc" id="lampStatusDesc">Lampu saat ini mati</span>
+                        </div>
+                    </div>
+
+                    <div id="manualControls" class="manual-controls">
+                        <button id="turnOn" class="control-btn on">
+                            <i class="fas fa-power-off"></i>
+                            <span>Nyalakan</span>
+                        </button>
+                        <button id="turnOff" class="control-btn off">
+                            <i class="fas fa-power-off"></i>
+                            <span>Matikan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sensor Status Card -->
+                <div class="dashboard-card sensor-status">
+                    <div class="card-header">
+                        <h2>Sensor Gerakan</h2>
+                        <div class="card-actions">
+                            <button class="action-btn" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sensor-visual">
+                        <div class="sensor-icon">
+                            <i class="fas fa-radar"></i>
+                        </div>
+                        <div class="sensor-waves">
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                        </div>
+                    </div>
+                    <div class="sensor-info" id="motionStatus">
+                        <i class="fas fa-walking"></i>
+                        <span>Tidak ada gerakan</span>
+                    </div>
+                </div>
+
+                <!-- Activity History Card -->
+                <div class="dashboard-card activity-history">
+                    <div class="card-header">
+                        <h2>Riwayat Aktivitas</h2>
+                        <div class="card-actions">
+                            <button id="clearHistory" class="action-btn" title="Hapus Riwayat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="action-btn" title="Refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="activityLog" class="activity-log">
+                        <!-- Activity logs will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html> 

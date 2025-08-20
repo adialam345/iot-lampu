@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "lamp": {
+      ".read": true,
+      ".write": true,
+      "mode": {
+        ".read": true,
+        ".write": true
+      },
+      "state": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "sensor": {
+      ".read": true,
+      ".write": true,
+      "gerakan": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "device": {
+      ".read": true,
+      ".write": true,
+      "status": {
+        ".read": true,
+        ".write": true
+      },
+      "lastPing": {
+        ".read": true,
+        ".write": true
+      }
+    },
+    "history": {
+      ".read": true,
+      ".write": true,
+      "$timestamp": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+} 
